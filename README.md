@@ -1,5 +1,8 @@
 # Moodland · Gestor de modpacks para Minecraft Java
 
+<img width="1902" height="1060" alt="image" src="https://github.com/user-attachments/assets/cbe7d201-b5a4-405a-a044-f35dd96a9600" />
+
+
 App de escritorio (Java 25 + JavaFX 25) para administrar tus mods, packs de texturas, shaders y optimizadores,
 comprobar si son compatibles, estimar los FPS que dará tu equipo y exportar modpacks al **launcher oficial**
 de Minecraft para jugarlos desde «Instalaciones».
