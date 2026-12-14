@@ -3,6 +3,7 @@ package com.moodland.ui.support;
 import com.moodland.infrastructure.json.Json;
 import com.moodland.infrastructure.launcher.MinecraftDirectory;
 import javafx.scene.image.Image;
+import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 
@@ -49,6 +50,23 @@ public final class Textures {
     /** One face of the title screen panorama, if the game assets are installed. */
     public Optional<Image> panorama(int index) {
         return sources.computeIfAbsent("panorama" + index, _ -> readPanorama(index));
+    }
+
+    /**
+     * A wide background picture: the game's panorama face when it is installed, otherwise
+     * Moodland's own pixel-art landscape, so the screen is never left black.
+     */
+    public Image backdrop(int index) {
+        return panorama(index).orElseGet(() -> cache.computeIfAbsent("landscape", _ -> landscape()));
+    }
+
+    private static Image landscape() {
+        var width = 1280;
+        var height = 720;
+        var image = new WritableImage(width, height);
+        image.getPixelWriter().setPixels(0, 0, width, height, PixelFormat.getIntArgbInstance(),
+                PixelLandscape.render(width, height, 2011), 0, width);
+        return image;
     }
 
     private Optional<Image> source(String path) {

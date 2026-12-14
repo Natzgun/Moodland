@@ -74,9 +74,9 @@ final class HomeView implements View {
         hero.getStyleClass().add("hero");
         hero.setMinHeight(210);
         var picture = new Region();
-        context.textures().panorama(1).ifPresent(image -> picture.setBackground(new Background(new BackgroundImage(image,
+        picture.setBackground(new Background(new BackgroundImage(context.textures().backdrop(1),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                new BackgroundSize(1, 1, true, true, false, true)))));
+                new BackgroundSize(1, 1, true, true, false, true))));
         var shade = new Region();
         shade.getStyleClass().add("hero-shade");
         var installation = context.minecraft().exists()

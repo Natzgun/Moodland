@@ -17,10 +17,6 @@
     -fx-background-color: #0d1117;
 }
 
-.login-fallback {
-    -fx-background-color: linear-gradient(to bottom right, #1f3a24, #0d1117 60%, #13233a);
-}
-
 .login-overlay {
     -fx-background-color: linear-gradient(to right, rgba(8, 10, 14, 0.82) 0%, rgba(8, 10, 14, 0.45) 55%, rgba(8, 10, 14, 0.75) 100%);
 }

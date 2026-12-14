@@ -55,17 +55,15 @@ public final class LoginView {
 
     private Node background() {
         var pane = new Pane();
-        context.textures().panorama(0).ifPresentOrElse(image -> {
-            pane.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.CENTER, new BackgroundSize(1, 1, true, true, false, true))));
-            // Static on purpose: an endless animation under a blur repaints the whole window every
-            // frame and kept a CPU core busy. Slightly enlarged so the blurred edges stay off-screen,
-            // and cached so the blur is computed once instead of on every repaint.
-            pane.setEffect(new GaussianBlur(6));
-            pane.setScaleX(1.08);
-            pane.setScaleY(1.08);
-            pane.setCache(true);
-        }, () -> pane.getStyleClass().add("login-fallback"));
+        pane.setBackground(new Background(new BackgroundImage(context.textures().backdrop(0), BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, new BackgroundSize(1, 1, true, true, false, true))));
+        // Static on purpose: an endless animation under a blur repaints the whole window every
+        // frame and kept a CPU core busy. Slightly enlarged so the blurred edges stay off-screen,
+        // and cached so the blur is computed once instead of on every repaint.
+        pane.setEffect(new GaussianBlur(6));
+        pane.setScaleX(1.08);
+        pane.setScaleY(1.08);
+        pane.setCache(true);
         return pane;
     }
 
